@@ -9,4 +9,12 @@
     <!-- Every sniff under Sniffs/ is part of this standard. Pick or skip them
          in your own ruleset; see README.md. -->
 
+    <!-- FullyMultiLineCall extends PSR2's FunctionCallSignature. PSR-12 turns
+         these two messages of that sniff off; so do we, for the same reasons. -->
+    <rule ref="Rolfsbuss.Functions.FullyMultiLineCall.SpaceAfterCloseBracket">
+        <severity>0</severity>
+    </rule>
+    <rule ref="Rolfsbuss.Functions.FullyMultiLineCall.OpeningIndent">
+        <severity>0</severity>
+    </rule>
 </ruleset>

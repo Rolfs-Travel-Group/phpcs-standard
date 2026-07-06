@@ -44,6 +44,37 @@ Some sniffs leave work to others, and phpcbf finishes it on its next pass:
 
 ## Sniffs
 
+### Rolfsbuss.Functions.FullyMultiLineCall
+
+*Added 2026-07-07.*
+
+A function call is either on one line or fully expanded. PSR-12's `PSR2.Methods.FunctionCallSignature` decides
+"multi-line" by its arguments, so a call whose only argument is a multi-line array or closure hugging the parentheses
+passes as a one-line call. This sniff extends that sniff and changes only the trigger: any line break between the
+parentheses makes the call multi-line, and then every argument starts its own line and `)` starts its own line.
+
+```php
+// reported
+foo([
+    'a' => 1,
+]);
+
+// fixed
+foo(
+    [
+        'a' => 1,
+    ]
+);
+```
+
+It reports everything `PSR2.Methods.FunctionCallSignature` does, so turn that one off when you use both:
+
+```xml
+<rule ref="PSR2.Methods.FunctionCallSignature">
+    <severity>0</severity>
+</rule>
+```
+
 ## Develop
 
 ```sh
