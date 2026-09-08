@@ -75,6 +75,28 @@ It reports everything `PSR2.Methods.FunctionCallSignature` does, so turn that on
 </rule>
 ```
 
+### Rolfsbuss.Namespaces.PascalCaseNamespace
+
+*Added 2026-09-08.*
+
+Every namespace segment is PascalCase. PSR-1, PSR-12 and PER-2.0 only require StudlyCaps for class names, so
+`namespace App\models` passes them all.
+
+Existing lowercase namespaces can be grandfathered with a baseline file: one namespace per line, `#` starts a comment.
+The longest listed prefix of a namespace is skipped and only the segments after it are judged, so with `App\Jobs\pweb`
+listed, `App\Jobs\pweb\Foo` passes and `App\Jobs\pweb\foo` is reported for `foo` alone. A relative path is resolved
+against the directory phpcs runs in.
+
+```xml
+<rule ref="Rolfsbuss.Namespaces.PascalCaseNamespace">
+    <properties>
+        <property name="baselineFile" value="phpcs-namespace-baseline.txt"/>
+    </properties>
+</rule>
+```
+
+Not fixable: renaming a namespace means moving files and updating imports.
+
 ## Develop
 
 ```sh

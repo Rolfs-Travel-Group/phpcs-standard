@@ -1,0 +1,2 @@
+# Grandfathered for the test.
+Legacy\old

@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<ruleset name="PascalCaseBaselineTest">
+    <rule ref="../../Rolfsbuss"/>
+    <rule ref="Rolfsbuss.Namespaces.PascalCaseNamespace">
+        <properties>
+            <property name="baselineFile" value="tests/fixtures/pascalcase-baseline.txt"/>
+        </properties>
+    </rule>
+</ruleset>
