@@ -97,6 +97,27 @@ against the directory phpcs runs in.
 
 Not fixable: renaming a namespace means moving files and updating imports.
 
+### Rolfsbuss.Arrays.FullyMultiLineArray
+
+*Added 2026-09-11.*
+
+The array twin of FullyMultiLineCall. An array literal, `[]` or `array()`, is either on one line or fully expanded: once
+the brackets are on different lines, the first element starts on a new line, every element starts its own line and the
+closing bracket starts its own line. Nested arrays, calls and closures are judged on their own.
+
+```php
+// reported
+$a = [1,
+    2, 3];
+
+// fixed, together with Generic.Arrays.ArrayIndent and Generic.WhiteSpace.ScopeIndent
+$a = [
+    1,
+    2,
+    3
+];
+```
+
 ## Develop
 
 ```sh
