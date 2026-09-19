@@ -118,6 +118,23 @@ $a = [
 ];
 ```
 
+### Rolfsbuss.Strings.BracedInterpolation
+
+*Added 2026-09-19.*
+
+A variable in a double-quoted string or heredoc is wrapped in braces: `"trips/{$id}.pdf"`, not `"trips/$id.pdf"`. The
+braces show where the variable ends next to `.`, `/`, `->` and `[`. In the simple syntax a bare array key is a string,
+so the fixer quotes it: `"$row[name]"` becomes `"{$row['name']}"`. It braces only what PHP takes as the variable:
+`"$user->name->first"` becomes `"{$user->name}->first"`.
+
+```php
+// reported
+$path = "trips/$id/$file[name]";
+
+// fixed
+$path = "trips/{$id}/{$file['name']}";
+```
+
 ## Develop
 
 ```sh
