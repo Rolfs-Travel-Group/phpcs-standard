@@ -165,6 +165,26 @@ class User
 }
 ```
 
+### Rolfsbuss.Functions.MultiLineParameters
+
+*Added 2026-12-04.*
+
+A function or method with an attribute on a parameter, or with a promoted constructor property (`public`,
+`protected`, `private`, `readonly`, or a set-visibility such as `private(set)`), has one parameter per line. On one
+line those prefixes run together with the next parameter. PER-2.0 allows both forms; this sniff picks the split one.
+The fixer indents the parameters four spaces deeper than the declaration and adds a trailing comma.
+
+```php
+// reported
+public function __construct(private Clock $clock, int $retries) {}
+
+// fixed (PSR-12 then puts the empty body's `}` on its own line)
+public function __construct(
+    private Clock $clock,
+    int $retries,
+) {}
+```
+
 ## Develop
 
 ```sh
