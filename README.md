@@ -135,6 +135,36 @@ $path = "trips/$id/$file[name]";
 $path = "trips/{$id}/{$file['name']}";
 ```
 
+### Rolfsbuss.Attributes.AttributePlacement
+
+*Added 2026-12-04.*
+
+Attributes sit where [PER-2.0 §12.2](https://www.php-fig.org/per/coding-style/#122-attribute-placement) puts them:
+
+- On a class, interface, trait, enum, enum case, function, method, constant or property, the attributes start their own
+  line, indented like the declaration, with no blank line before it.
+- On a parameter in a one-line parameter list, the attribute stays on the parameter's line, one space before it.
+- On a parameter in a split parameter list, the attributes start their own line above the parameter.
+
+Slevomat's `AttributeAndTargetSpacing` has one setting for every target, so it can't express this. Closures, arrow
+functions and anonymous classes are left alone, and so is the layout of several attributes on one target.
+
+```php
+// reported
+#[Entity] class User
+{
+    #[Column]   public int $id;
+}
+
+// fixed
+#[Entity]
+class User
+{
+    #[Column]
+    public int $id;
+}
+```
+
 ## Develop
 
 ```sh
