@@ -185,6 +185,30 @@ public function __construct(
 ) {}
 ```
 
+### Rolfsbuss.Formatting.ExpressionElementPerLine
+
+*Added 2026-12-05.*
+
+A one-line array or call that has an element which is an expression is split, one element per line, even when it fits
+on the line. A reader has to parse an expression to find where the next element starts.
+
+A *term* is fine on a shared line: a literal, a variable, a constant or class constant, an array literal, a property,
+static property or offset fetch, a call without arguments, a first-class callable (`trim(...)`), `new X` without
+arguments, and chains of these (`$this->repo->find()->id`). Named-argument labels, `...` and `&` are looked through.
+Everything else is an expression: a call with arguments, any operator (also casts, `!`, `??` and `?:`), a closure or
+arrow function, `match`, `clone`.
+
+```php
+// reported
+$json = json_encode(array_map($mapper, $rows), JSON_THROW_ON_ERROR);
+
+// fixed (FullyMultiLineCall and the indent sniffs finish it); the inner call has only terms, so it stays on one line
+$json = json_encode(
+    array_map($mapper, $rows),
+    JSON_THROW_ON_ERROR,
+);
+```
+
 ## Develop
 
 ```sh
