@@ -65,7 +65,6 @@ class ExpressionElementPerLineSniff implements Sniff
         T_METHOD_C,
         T_NS_C,
         T_NULL,
-        T_PROPERTY_C,
         T_TRAIT_C,
         T_TRUE,
     ];
@@ -323,12 +322,20 @@ class ExpressionElementPerLineSniff implements Sniff
         return $this->isTerm($phpcsFile, $start, $end);
     }
 
+    /**
+     * `__PROPERTY__`, whose token PHP only has from 8.4; before that it is a T_STRING, which is a term anyway.
+     */
+    private static function isPropertyMagicConstant(int|string $code): bool
+    {
+        return defined('T_PROPERTY_C') && $code === constant('T_PROPERTY_C');
+    }
+
     private function isTerm(File $phpcsFile, int $start, int $end): bool
     {
         $tokens = $phpcsFile->getTokens();
         $code = $tokens[$start]['code'];
 
-        if (isset(array_flip(self::LITERALS)[$code])) {
+        if (isset(array_flip(self::LITERALS)[$code]) || self::isPropertyMagicConstant($code)) {
             return $start === $end;
         }
         if ($code === T_MINUS) {

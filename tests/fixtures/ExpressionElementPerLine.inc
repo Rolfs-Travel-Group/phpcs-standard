@@ -10,3 +10,4 @@ foo(
     $a + 1,
 );
 $z = [fn() => 1];
+foo(__PROPERTY__, $a);
