@@ -104,7 +104,16 @@ class FullyMultiLineArraySniff implements Sniff
             'CloseBracketNotNewLine',
         );
         if ($fix === true) {
-            $this->breakLineBetween($phpcsFile, $last, $closer);
+            // The newline goes onto the bracket itself: Generic.Arrays.ArrayIndent fixes the same spot by changing
+            // the bracket, so the two fixers now conflict on one token and phpcbf applies one, not a blank line.
+            $phpcsFile->fixer->beginChangeset();
+            for ($j = $last + 1; $j < $closer; $j++) {
+                if ($tokens[$j]['code'] === T_WHITESPACE) {
+                    $phpcsFile->fixer->replaceToken($j, '');
+                }
+            }
+            $phpcsFile->fixer->addNewlineBefore($closer);
+            $phpcsFile->fixer->endChangeset();
         }
     }
 

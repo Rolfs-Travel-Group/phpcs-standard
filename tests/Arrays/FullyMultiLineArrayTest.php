@@ -30,4 +30,15 @@ final class FullyMultiLineArrayTest extends SniffTestCase
         $this->assertFixes('FullyMultiLineArray.inc');
     }
 
+    public function testFixesAlongsideArrayIndentWithoutABlankLine(): void
+    {
+        $this->assertFixes(
+            'FullyMultiLineArrayWithIndent.inc',
+            'array-indent.xml',
+            [
+                'Generic.Arrays.ArrayIndent',
+                'Generic.WhiteSpace.ScopeIndent',
+            ],
+        );
+    }
 }

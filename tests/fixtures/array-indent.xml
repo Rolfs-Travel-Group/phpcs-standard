@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<ruleset name="ArrayIndentTest">
+    <rule ref="../../Rolfsbuss"/>
+    <rule ref="Generic.Arrays.ArrayIndent"/>
+    <rule ref="Generic.WhiteSpace.ScopeIndent"/>
+</ruleset>
