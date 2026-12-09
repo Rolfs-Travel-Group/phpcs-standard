@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<ruleset
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    name="RolfsbussSelf"
+    xsi:noNamespaceSchemaLocation="vendor/squizlabs/php_codesniffer/phpcs.xsd"
+>
+    <description>This package's own code: PSR-12 plus every sniff of the standard.</description>
+
+    <file>Rolfsbuss</file>
+    <file>tests</file>
+    <exclude-pattern>tests/fixtures/*</exclude-pattern>
+
+    <arg name="extensions" value="php"/>
+    <arg value="sp"/>
+
+    <rule ref="PSR12"/>
+    <rule ref="./Rolfsbuss"/>
+
+    <!-- FullyMultiLineCall reports everything this one does. -->
+    <rule ref="PSR2.Methods.FunctionCallSignature">
+        <severity>0</severity>
+    </rule>
+    <rule ref="Generic.Arrays.ArrayIndent"/>
+    <rule ref="Generic.Files.LineLength">
+        <properties>
+            <property name="lineLimit" value="150"/>
+        </properties>
+    </rule>
+</ruleset>

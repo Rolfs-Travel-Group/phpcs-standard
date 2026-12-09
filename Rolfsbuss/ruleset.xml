@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<ruleset
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    name="Rolfsbuss"
+    xsi:noNamespaceSchemaLocation="../vendor/squizlabs/php_codesniffer/phpcs.xsd"
+>
+    <description>Fully multi-line calls and arrays, one expression element per line, PER-2.0 attribute placement, PascalCase namespaces and braced string interpolation.</description>
+
+    <!-- Every sniff under Sniffs/ is part of this standard. Pick or skip them
+         in your own ruleset; see README.md. -->
+
+</ruleset>
