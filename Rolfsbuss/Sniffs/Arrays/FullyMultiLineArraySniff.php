@@ -105,7 +105,8 @@ class FullyMultiLineArraySniff implements Sniff
         );
         if ($fix === true) {
             // The newline goes onto the bracket itself: Generic.Arrays.ArrayIndent fixes the same spot by changing
-            // the bracket, so the two fixers now conflict on one token and phpcbf applies one, not a blank line.
+            // the bracket, so the two fixers change one token, phpcbf applies only one of them, and no blank line is
+            // left before the bracket.
             $phpcsFile->fixer->beginChangeset();
             for ($j = $last + 1; $j < $closer; $j++) {
                 if ($tokens[$j]['code'] === T_WHITESPACE) {
